@@ -1,0 +1,4643 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>Rama Albringi Portfolio</title>
+
+    <meta name="description" content="Financial Analyst & Feasibility Studies Expert Portfolio">
+
+    
+
+    <!-- External Libraries -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+
+    <!-- Favicon -->
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300ffaa;stop-opacity:1' /><stop offset='50%25' style='stop-color:%2300aaff;stop-opacity:1' /><stop offset='100%25' style='stop-color:%23aa00ff;stop-opacity:1' /></linearGradient></defs><circle cx='50' cy='50' r='45' fill='%230a0e1a'/><text x='50' y='70' font-family='Arial, sans-serif' font-size='60' font-weight='bold' fill='url(%23grad)' text-anchor='middle'>R</text></svg>" type="image/svg+xml">
+
+
+
+     <!-- Tailwind Config -->
+   <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                     'aurora-green': '#4a7c82',
+                    'dark-bg': '#f8fbff',
+                    'dark-card': '#ffffff',
+                    'dark-border': '#d4e4f7',
+                }
+            }
+        }
+    }
+</script>
+
+
+
+<style>
+
+/* ========================================
+
+   🎨 GLOBAL STYLES - الأنماط العامة
+
+   ======================================== */
+
+* { 
+
+    -webkit-tap-highlight-color: transparent; 
+
+}
+
+
+
+/* خلفية متحركة بتأثير الشفق القطبي */
+.aurora-bg { 
+    position: relative;
+    /* تدرج ألوان فاتحة (لافندر، وردي فاتح، أزرق سماوي، نعناعي) */
+    background: linear-gradient(-60deg, #e8f4f8, #f0e8f5, #e8f5f0, #fef5f8); 
+    background-size: 400% 400%; 
+    animation: aurora 20s ease infinite; 
+}
+
+/* تأثير الموجات الهادئة - تظهر في كل الصفحات */
+.aurora-bg::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        /* موجات أفقية متعددة بألوان فاتحة */
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(168, 213, 186, 0.03) 40px,
+            rgba(168, 213, 186, 0.08) 80px,
+            rgba(184, 220, 232, 0.05) 120px,
+            transparent 160px
+        ),
+        repeating-linear-gradient(
+            180deg,
+            transparent 0px,
+            rgba(212, 181, 224, 0.04) 60px,
+            rgba(245, 200, 214, 0.07) 120px,
+            transparent 180px
+        );
+    opacity: 0.6;
+    animation: waveMove 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* حركة الموجات */
+@keyframes waveMove {
+    0%, 100% { 
+        transform: translateY(0px) scaleY(1);
+    }
+    50% { 
+        transform: translateY(-20px) scaleY(1.05);
+    }
+}
+
+/* طبقة إضافية للموجات المتقاطعة */
+.aurora-bg::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(ellipse at 30% 20%, rgba(168, 213, 186, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(184, 220, 232, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(212, 181, 224, 0.06) 0%, transparent 50%);
+    animation: waveRotate 30s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* حركة دوران بطيئة للموجات */
+@keyframes waveRotate {
+    0% { 
+        transform: rotate(0deg) scale(1);
+    }
+    50% { 
+        transform: rotate(180deg) scale(1.1);
+    }
+    100% { 
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+
+/* النقاط الكبيرة الملونة لصفحة الهوم */
+.home-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: floatParticle 15s ease-in-out infinite;
+    opacity: 0.4;
+}
+
+@keyframes floatParticle {
+    0%, 100% { 
+        transform: translate(0, 0) scale(1);
+    }
+    25% { 
+        transform: translate(30px, -50px) scale(1.2);
+    }
+    50% { 
+        transform: translate(-20px, -100px) scale(0.9);
+    }
+    75% { 
+        transform: translate(40px, -70px) scale(1.1);
+    }
+}
+
+/* ألوان النقاط */
+.particle-green { background: #a8d5ba; }
+.particle-blue { background: #b8dce8; }
+.particle-purple { background: #d4b5e0; }
+.particle-pink { background: #f5c8d6; }
+
+@keyframes aurora {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* طبقة التأثيرات الضوئية فوق الخلفية */
+.aurora-overlay { 
+   position: fixed; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    height: 100vh; 
+    background: radial-gradient(ellipse at top left, rgba(168, 213, 186, 0.08) 0%, transparent 40%), 
+                radial-gradient(ellipse at top right, rgba(184, 220, 232, 0.08) 0%, transparent 40%), 
+                radial-gradient(ellipse at bottom left, rgba(212, 181, 224, 0.06) 0%, transparent 40%), 
+                radial-gradient(ellipse at bottom right, rgba(245, 200, 214, 0.06) 0%, transparent 40%); 
+    pointer-events: none; 
+    opacity: 0.6; 
+}
+
+/* نص بتدرج ألوان */
+.gradient-text { 
+     background: linear-gradient(135deg, #5a9c7a 0%, #4a8ba8 50%, #8b6ba8 100%); 
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+/* تأثير الحركة العائمة */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* تأثير الظهور من الأسفل */
+@keyframes slideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+}
+
+/* تأثيرات Hover للكروت */
+.card-hover { 
+    transition: all 0.4s ease; 
+    border: 1px solid transparent; 
+}
+.card-hover.green-glow:hover { 
+     border-color: #a8d5ba; 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 30px rgba(168, 213, 186, 0.3); 
+}
+
+/* ========================================
+   📱 NAVIGATION - قسم التنقل
+   ======================================== */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    background: rgba(248, 251, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 228, 247, 0.5);
+    direction: ltr !important;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* اللوغو - دائمًا في أقصى اليسار */
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    z-index: 60;
+    order: 1;
+    margin: 0;
+}
+
+/* قائمة الديسكتوب - دائمًا في أقصى اليمين */
+.desktop-menu {
+   display: none;
+    gap: 1rem;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    order: 2;
+    flex: 1;
+    justify-content: right;
+}
+
+/* زرار اللغة لوحده في أقصى اليمين */
+.desktop-menu .lang-btn {
+    margin-left: auto;
+}
+
+.desktop-menu a {
+   color: #1a3d4f !important;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+    padding: 0.6rem 1.5rem;
+    background: linear-gradient(135deg, #a8d5ba 0%, #b8dce8 100%);
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+/* الكروت */
+.bg-dark-card {
+    background-color: #ffffff !important;
+    border: 1px solid #d4e4f7 !important;
+}
+
+.desktop-menu a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(168, 213, 186, 0.4);
+}
+
+/* زر تبديل اللغة - ديسكتوب */
+.desktop-menu .lang-btn {
+     padding: 0.7rem 2rem;
+    background: linear-gradient(135deg, #a8d5ba 0%, #b8dce8 100%);
+    border: none;
+    color: #1a3d4f;
+    border-radius: 9999px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 900;
+}
+
+.desktop-menu .lang-btn:hover {
+   transform: scale(1.08);
+    box-shadow: 0 5px 20px rgba(168, 213, 186, 0.5);
+}
+
+/* زر القائمة للموبايل - دائمًا في اليمين */
+.mobile-menu-btn {
+    display: block;
+    background: none;
+    border: none;
+    color: #1a3d4f;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 60;
+    padding: 0.5rem;
+    order: 3;
+    margin-left: auto;
+}
+
+/* القائمة المنسدلة للموبايل */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    max-width: 300px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    transition: right 0.3s ease;
+    z-index: 55;
+    padding: 5rem 2rem 2rem;
+    border-left: 1px solid rgba(212, 228, 247, 0.3);
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 50;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 1rem 0;
+    color: #1a3d4f;
+    text-decoration: none;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(212, 228, 247, 0.5);
+    transition: all 0.3s;
+    text-align: left;
+}
+
+.mobile-menu a:hover {
+    color: #a8d5ba;
+    padding-left: 1rem;
+}
+
+/* زر اللغة للموبايل */
+.mobile-lang-btn {
+    padding: 0.7rem 2rem;
+    background: linear-gradient(135deg, #a8d5ba 0%, #b8dce8 100%);
+    border: none;
+    color: #1a3d4f;
+    border-radius: 9999px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 900;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.mobile-lang-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 20px rgba(168, 213, 186, 0.5);
+}
+
+/* عرض قائمة الديسكتوب على الشاشات الكبيرة */
+@media (min-width: 768px) {
+    .desktop-menu {
+        display: flex;
+    }
+    
+    .mobile-menu-btn {
+        display: none;
+    }
+    
+    .mobile-menu,
+    .mobile-menu-overlay {
+        display: none !important;
+    }
+
+    .logo {
+        font-size: 1.75rem;
+    }
+}
+
+/* ========================================
+   🖼️ ABOUT - قسم عني (الصورة الشخصية)
+   ======================================== */
+.large-circular-image {
+    width: 300px; 
+    height: 300px;
+    border: 3px solid #a8d5ba;
+    border-radius: 50%;
+    padding: 0; 
+    margin: 0 auto 20px auto;
+    box-shadow: 0 0 15px rgba(168, 213, 186, 0.5);  
+    transition: all 0.3s ease-in-out; 
+}
+
+.large-circular-image img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 50%; 
+}
+
+/* أحجام مختلفة للصورة حسب حجم الشاشة */
+@media (min-width: 768px) {
+    .large-circular-image {
+        width: 350px; 
+        height: 350px;
+        margin-right: 30px;
+        margin-left: 100px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .large-circular-image {
+        width: 450px; 
+        height: 450px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .large-circular-image {
+        width: 500px; 
+        height: 500px;
+    }
+}
+
+/* ========================================
+   📂 WORK SECTION - قسم الأعمال (Accordion)
+   ======================================== */
+.accordion-item {
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(168, 213, 186, 0.1);
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+/* رأس الأكورديون */
+.accordion-header {
+    background-color: #ffffff;
+    padding: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #1a3d4f;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    border-bottom: 1px solid transparent;
+}
+
+.accordion-header:hover, 
+.accordion-header.active {
+    border: 1px solid #a8d5ba;
+    box-shadow: 0 0 15px rgba(168, 213, 186, 0.2);
+}
+
+/* أيقونة التصنيف */
+.accordion-icon {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+    background: linear-gradient(135deg, #a8d5ba, #b8dce8); 
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 4px rgba(168, 213, 186, 0.5)); 
+}
+
+/* محتوى الأكورديون */
+.accordion-content {
+    background-color: #f8fbff; 
+    padding: 0 1rem;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+    color: #5a9c7a;
+}
+
+.accordion-content.active {
+    max-height: 1500px;
+    padding: 1rem;
+}
+
+/* عنوان المشروع داخل الأكورديون */
+.accordion-title {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(212, 228, 247, 0.5);
+}
+
+.accordion-title:last-child { 
+    border-bottom: none; 
+}
+
+/* السهم بجانب اسم المشروع */
+.accordion-title .arrow {
+    color: #a8d5ba;
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+    min-width: 0.75rem;
+}
+
+/* تاج الدولة */
+.project-tag-container {
+    display: flex;
+    margin-left: auto;
+    margin-right: 0;
+    align-items: center;
+}
+
+.project-tag {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: rgba(168, 213, 186, 0.15); 
+    color: #5a9c7a; 
+    flex-shrink: 0; 
+}
+
+/* ========================================
+   🌍 RTL SUPPORT - دعم اللغة العربية
+   ======================================== */
+.rtl-mode { 
+    text-align: right; 
+}
+
+.rtl-mode .space-x-8 > * { 
+    margin-left: 0 !important; 
+    margin-right: 2rem !important; 
+}
+
+.rtl-mode .space-x-8 > *:first-child { 
+    margin-right: 0 !important; 
+}
+
+.rtl-mode .pl-8 { 
+    padding-left: 0; 
+    padding-right: 2rem; 
+    border-left: none; 
+    border-right: 2px solid; 
+}
+
+.rtl-mode .pl-8 .absolute { 
+    left: auto; 
+    right: -2px; 
+}
+
+.rtl-mode .text-left { 
+    text-align: right; 
+}
+
+.rtl-mode .ml-4 { 
+    margin-left: 0 !important; 
+    margin-right: 1rem !important; 
+}
+
+.rtl-mode .space-x-4 > * { 
+    margin-left: 0 !important; 
+    margin-right: 1rem !important; 
+}
+
+.rtl-mode .space-x-4 > *:first-child { 
+    margin-right: 0 !important; 
+}
+
+.rtl-mode .large-circular-image { 
+    margin-left: auto;
+    margin-right: auto; 
+}
+
+@media (min-width: 768px) {
+    .rtl-mode .large-circular-image {
+        margin-left: 100px;
+        margin-right: 30px; 
+    }
+}
+
+.rtl-mode .accordion-icon { 
+    margin-right: 0; 
+    margin-left: 0.75rem; 
+}
+
+.rtl-mode .accordion-title .arrow {
+    margin-left: 0.5rem;
+    margin-right: 0;
+    transform: rotate(180deg);
+}
+
+.rtl-mode .project-tag-container {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.rtl-mode .project-tag {
+    margin-right: 0.5rem;
+    margin-left: 0;
+}
+
+body {
+    color: #1a3d4f !important;
+}
+
+.text-gray-200 {
+    color: #2c5066 !important;
+}
+
+.text-gray-400 {
+    color: #3d5f7a !important;
+}
+
+.text-gray-500 {
+    color: #4a6d85 !important;
+}
+
+</style>
+</head>
+<body class="aurora-bg">
+
+    <!-- خلفية التأثيرات -->
+    <div class="aurora-overlay"></div>
+
+    <!-- ========================================
+         📱 NAVIGATION SECTION - قسم التنقل
+         ======================================== -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo gradient-text" data-translate-key="hero_name">Rama Albringi</div>
+                
+                <!-- Desktop Menu -->
+                <ul class="desktop-menu">
+                    <li><a href="#home" data-translate-key="nav_home">Home</a></li>
+                    <li><a href="#about" data-translate-key="nav_about">About</a></li>
+                    <li><a href="#experience" data-translate-key="nav_experience">Experience</a></li>
+                    <li><a href="#services" data-translate-key="nav_services">Services</a></li>
+                    <li><a href="#Work" data-translate-key="nav_work">Work</a></li>
+                    <li><a href="#testimonials" data-translate-key="nav_testimonials">Testimonials</a></li>
+                    <li><a href="#contact" data-translate-key="nav_contact">Contact</a></li>
+                    <li>
+                        <button class="lang-btn" onclick="handleLanguageToggle()" id="lang-toggle-btn" 
+                                style="margin: 0; padding: 0.8rem 1.25rem; font-size: 1rem;">
+                            العربية
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+                    <i class="fas fa-bars" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" data-translate-key="nav_home" onclick="closeMobileMenu()">Home</a>
+        <a href="#about" data-translate-key="nav_about" onclick="closeMobileMenu()">About</a>
+        <a href="#experience" data-translate-key="nav_experience" onclick="closeMobileMenu()">Experience</a>
+        <a href="#services" data-translate-key="nav_services" onclick="closeMobileMenu()">Services</a>
+        <a href="#Work" data-translate-key="nav_work" onclick="closeMobileMenu()">Work</a>
+        <a href="#testimonials" data-translate-key="nav_testimonials" onclick="closeMobileMenu()">Testimonials</a>
+        <a href="#contact" data-translate-key="nav_contact" onclick="closeMobileMenu()">Contact</a>
+        <button class="mobile-lang-btn" id="mobile-lang-toggle-btn" onclick="handleLanguageToggle()">العربية</button>
+    </div>
+
+    
+
+
+    <!-- ========================================
+
+         🏠 HOME SECTION - القسم الرئيسي
+
+         ======================================== -->
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative">
+
+        <div class="container mx-auto px-6 text-center z-10">
+
+            <div class="animate-slide-up">
+
+                <!-- الاسم -->
+
+                <h1 class="text-6xl md:text-8xl font-bold mb-4">
+
+                    <span class="gradient-text" data-translate-key="hero_name">Rama Albringi</span>
+
+                </h1>
+
+                
+
+                <!-- الوظيفة -->
+
+                <p class="text-xl md:text-2xl text-plack-400 mb-8" data-translate-key="hero_title">
+
+                    Financial Analyst | Feasibility Studies Expert | Management Consultant
+
+                </p>
+
+                
+
+                <!-- الوصف -->
+
+                <p class="text-lg text-plack-500 max-w-2xl mx-auto mb-12" data-translate-key="hero_description">
+
+                    Specialized in Accounting, Financial Consulting & Feasibility Studies for Saudi and Gulf Projects.
+
+                </p>
+
+                
+
+                <!-- الأزرار -->
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+
+                    <a href="#Work" class="px-8 py-3 bg-gradient-to-r from-aurora-green to-aurora-green rounded-full text-plack-bg font-semibold hover:shadow-lg hover:shadow-aurora-green/50 transition transform hover:scale-105" data-translate-key="hero_view_work">
+
+                        View My Work
+
+                    </a>
+
+<a href="resume.pdf" target="_blank" class="px-8 py-3 border-2 border-aurora-green rounded-full hover:bg-aurora-green hover:text-dark-bg transition transform hover:scale-105" data-translate-key="hero_download_cv">
+                        Download CV
+
+                    </a>
+
+                </div>
+
+                
+
+                <!-- روابط التواصل الاجتماعي -->
+
+                <div class="mt-12 flex justify-center gap-6">
+
+                    <a href="https://www.linkedin.com/in/rama-albringi/" target="_blank" rel="noopener noreferrer" class="text-2xl hover:text-aurora-green transition">
+
+                        <i class="fab fa-linkedin"></i>
+
+                    </a>
+
+                    <a href="https://wa.me/963944364249" target="_blank" rel="noopener noreferrer" class="text-2xl hover:text-aurora-green transition">
+
+                        <i class="fab fa-whatsapp"></i>
+
+                    </a>
+
+                    <a href="mailto:Ramaalbrin@gmail.com" target="_blank" rel="noopener noreferrer" class="text-2xl hover:text-aurora-green transition">
+
+                        <i class="fas fa-envelope"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        
+
+        <!-- النقاط المتحركة (تأثير بصري) -->
+
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 20%; left: 10%;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 60%; left: 80%; animation-delay: 1s;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 40%; left: 60%; animation-delay: 2s;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 80%; left: 30%; animation-delay: 3s;"></div>
+
+            <div class="absolute w-3 h-3 bg-aurora-green rounded-full animate-float opacity-75" style="top: 5%; right: 5%; animation-delay: 0.5s;"></div>
+
+            <div class="absolute w-1 h-1 bg-aurora-green rounded-full animate-float opacity-50" style="bottom: 15%; left: 50%; animation-delay: 4.5s;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 75%; right: 90%; animation-delay: 1.5s;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 35%; right: 25%; animation-delay: 5s;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 10%; left: 70%; animation-delay: 2.5s;"></div>
+
+            <div class="absolute w-3 h-3 bg-aurora-green rounded-full animate-float opacity-60" style="top: 50%; left: 20%; animation-delay: 1.8s;"></div>
+
+            <div class="absolute w-1 h-1 bg-aurora-green rounded-full animate-float opacity-50" style="bottom: 10%; right: 30%; animation-delay: 3.5s;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float opacity-60" style="top: 25%; left: 80%; animation-delay: 2.3s;"></div>
+
+            <div class="absolute w-1 h-1 bg-aurora-green rounded-full animate-float opacity-50" style="top: 65%; left: 40%; animation-delay: 4s;"></div>
+
+            <div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float opacity-55" style="bottom: 20%; right: 15%; animation-delay: 5.2s;"></div>
+
+
+
+            
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ========================================
+
+         👤 ABOUT SECTION - قسم عني
+
+         ======================================== -->
+
+    <section id="about" class="py-20 relative">
+
+        <div class="container mx-auto px-6">
+
+            <!-- العنوان -->
+
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text" data-translate-key="about_title">About Me</h2>
+
+            
+
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                <!-- النص -->
+
+                <div class="space-y-6 order-2 md:order-1">
+
+                    <!-- الفقرة الأولى -->
+
+                    <p class="text-lg text-Black-700 leading-relaxed" data-translate-key="about_text_1">
+
+                        Hello, I’m Rama Albringi, a Certified Public Accountant (CPA) and Chief Financial Officer (CFO) with professional education from Syria.
+                        I have extensive experience in finance, accounting, and financial auditing, with a proven track record in the nonprofit management sector.
+
+                        I’ve worked with numerous companies both inside and outside digital platforms, and I also provide my services through Khamsat and Mostaql platforms.
+                        Since 2020, I have been working as a Financial Consultant at the Gulf Experts Observatory and a Consultant at Business Long Platform.
+
+                    </p>
+
+                    
+
+                    <!-- الفقرة الثانية -->
+
+                    <p class="text-lg text-black-700 leading-relaxed" data-translate-key="about_text_2">
+
+                        In addition to my executive and auditing background, I provide professional services in Accounting, Financial Consulting, Feasibility Studies, and Business Project Analysis for clients across Saudi Arabia and the Gulf region through leading freelancing platforms.
+
+                    </p>
+
+                    
+
+                    <!-- الإحصائيات -->
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+
+                        <!-- المشاريع المنجزة -->
+
+                        <div class="bg-aurora-green/20 p-4 rounded-lg border border-dark-border text-center card-hover green-glow">
+
+                            <div class="text-3xl font-bold text-plack-300">80+</div>
+
+                            <div class="text-sm text-plack-500" data-translate-key="stat_projects">Projects Completed</div>
+
+                        </div>
+
+                        
+
+                        <!-- رضا العملاء -->
+
+                        <div class="bg-aurora-green/20 p-4 rounded-lg border border-dark-border text-center card-hover green-glow">
+
+                            <div class="text-3xl font-bold text-plack-300">100%</div>
+
+                            <div class="text-sm text-plack-500" data-translate-key="stat_satisfaction">Client Satisfaction</div>
+
+                        </div>
+
+                        
+
+                        <!-- سنوات الخبرة -->
+
+                        <div class="sm:col-span-2">
+
+                            <div class="max-w-xs mx-auto bg-aurora-green/20 p-4 rounded-lg border border-dark-border text-center card-hover green-glow">
+
+                                <div class="text-3xl font-bold text-plack-300">10+</div>
+
+                                <div class="text-sm text-plack-500" data-translate-key="stat_years">Years Experience</div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الصورة الشخصية -->
+
+                <div class="relative flex justify-center md:justify-end items-center order-1 md:order-2"> 
+
+                    <div class="large-circular-image">
+
+                        <img src="Photo.png" alt="Rama Albringi Portfolio Photo" class="w-full h-full object-cover" onerror="this.style.border='3px solid #ff00aa'; this.style.backgroundColor='#1a1f2e'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center'; this.style.fontSize='40px'; this.outerHTML='<div class=\'large-circular-image flex items-center justify-center text-5xl bg-dark-card border-none\'>📷</div>'">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ========================================
+
+         💼 EXPERIENCE SECTION - قسم الخبرة العملية
+
+         ======================================== -->
+
+    <section id="experience" class="py-20 bg-dark-card/30">
+
+        <div class="container mx-auto px-6">
+
+            <!-- العنوان -->
+
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text" data-translate-key="exp_title">Work Experience</h2>
+
+            
+
+            <div class="max-w-4xl mx-auto space-y-8">
+
+                
+
+                <!-- الخبرة 1: CFO في السعودية -->
+
+                <div class="relative pl-8 border-l-2 border-aurora-green">
+
+                    <div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+
+                    <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                        <div class="flex justify-between items-start mb-2">
+
+                            <h3 class="text-xl font-semibold text-aurora-green" data-translate-key="exp_cfosa_title">Financial Consultant and CFO in Saudi Arabia</h3>
+
+                            <span class="text-sm text-gray-400" data-translate-key="exp_cfosa_date">Jan 2024 - Present</span>
+
+                        </div>
+
+                        <p class="text-black-400 font-medium mb-2" data-translate-key="exp_cfosa_company">Al Amoudi for Accounting Consultations</p>
+
+                        <p class="text-plack-400" data-translate-key="exp_cfosa_desc">
+
+                            Specializing in feasibility studies and tender proposals for the Etimad platform. Providing data-driven insights and strategic planning.
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_cfosa_tag1">Feasibility Studies</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_cfosa_tag2">Financial Analysis</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_cfosa_tag3">Strategic Planning</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- الخبرة 2: Finance Expert -->
+
+                <div class="relative pl-8 border-l-2 border-aurora-green">
+
+                    <div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+
+                    <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                        <div class="flex justify-between items-start mb-2">
+
+                            <h3 class="text-xl font-semibold text-aurora-green" data-translate-key="exp_fe_title">Finance Expert</h3>
+
+                             <span class="text-sm text-gray-400" data-translate-key="exp_fe_date">May 2023 - May 2024</span>
+
+                        </div>
+
+                        <p class="text-plack-300 font-medium mb-2" data-translate-key="exp_fe_company">Admin Consultant Office - Freelance</p>
+
+                        <p class="text-plack-400" data-translate-key="exp_fe_desc">
+
+                            Skills: Nonprofits, Budgeting, Organizational Development, Business Strategy, Accounting, Financial Advisory, Corporate Finance, and Financial Analysis.
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fe_tag1">Budgeting</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fe_tag2">Corporate Finance</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fe_tag3">Nonprofits</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                 <!-- الخبرة 3: Project Management Officer -->
+
+                <div class="relative pl-8 border-l-2 border-aurora-green">
+
+                    <div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+
+                    <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                        <div class="flex justify-between items-start mb-2">
+
+                            <h3 class="text-xl font-semibold text-aurora-green" data-translate-key="exp_pmo_title">Project Management Officer</h3>
+
+                            <span class="text-sm text-gray-400" data-translate-key="exp_pmo_date">Apr 2022 - May 2024</span>
+
+                        </div>
+
+                        <p class="text-plack-300 font-medium mb-2" data-translate-key="exp_pmo_company">Saudi Tadawul Group - Freelance</p>
+
+                        <p class="text-plack-400" data-translate-key="exp_pmo_desc">
+
+                            Involved in Project Management, PMO setup, and Financial Statements analysis.
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_pmo_tag1">Project Management</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_pmo_tag2">PMO</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_pmo_tag3">Financial Statements</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- الخبرة 4: Freelance Consultant -->
+
+                <div class="relative pl-8 border-l-2 border-aurora-green">
+
+                    <div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+
+                    <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                        <div class="flex justify-between items-start mb-2">
+
+                            <h3 class="text-xl font-semibold text-aurora-green" data-translate-key="exp_fc_title">Freelance Consultant</h3>
+
+                             <span class="text-sm text-gray-400" data-translate-key="exp_fc_date">Dec 2020 - Apr 2022</span>
+
+                        </div>
+
+                        <p class="text-plack-300 font-medium mb-2" data-translate-key="exp_fc_company">Global Accounting Software Support & Feasibility Studies</p>
+
+                        <p class="text-plack-400" data-translate-key="exp_fc_desc">
+
+                            Financial Management - Technical support for global accounting software - Feasibility studies and financial analysis
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fc_tag1">Multinational Companies</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fc_tag2">Saudi Arabia</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fc_tag3">UAE</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- الخبرة 5: Financial Auditor -->
+
+                <div class="relative pl-8 border-l-2 border-aurora-green">
+
+                    <div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+
+                    <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                        <div class="flex justify-between items-start mb-2">
+
+                            <h3 class="text-xl font-semibold text-aurora-green" data-translate-key="exp_fa_title">Financial Auditor</h3>
+
+                             <span class="text-sm text-gray-400" data-translate-key="exp_fa_date">Dec 2019 - Dec 2020</span>
+
+                        </div>
+
+                        <p class="text-plack-300 font-medium mb-2" data-translate-key="exp_fa_company">Syrian Family Planning Association</p>
+
+                        <p class="text-plack-400" data-translate-key="exp_fa_desc">
+
+                            Auditing accounts of projects funded by UNDP and UNICEF
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fa_tag1">NGO</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fa_tag2">Project Funding</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الخبرة 6: Financial Manager -->
+
+                <div class="relative pl-8 border-l-2 border-aurora-green">
+
+                    <div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+
+                    <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                        <div class="flex justify-between items-start mb-2">
+
+                            <h3 class="text-xl font-semibold text-aurora-green" data-translate-key="exp_fm_title">Financial Manager</h3>
+
+                             <span class="text-sm text-gray-400" data-translate-key="exp_fm_date">Jan 2016 - Dec 2019</span>
+
+                        </div>
+
+                        <p class="text-plack-300 font-medium mb-2" data-translate-key="exp_fm_company">Fouz Al Baba Center for Auditing and Accounting</p>
+
+                        <p class="text-plack-400" data-translate-key="exp_fm_desc">
+
+                            Financial management - Accounting services - External auditing services
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fm_tag1">Team Leadership</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_fm_tag2">Financial Strategy</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- الخبرة 7: Senior Accountant -->
+
+                <div class="relative pl-8 border-l-2 border-aurora-green">
+
+                    <div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+
+                    <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                        <div class="flex justify-between items-start mb-2">
+
+                            <h3 class="text-xl font-semibold text-aurora-green" data-translate-key="exp_sa_title">Senior Accountant</h3>
+
+                             <span class="text-sm text-gray-400" data-translate-key="exp_sa_date">Mar 2015 - May 2016</span>
+
+                        </div>
+
+                        <p class="text-plack-300 font-medium mb-2" data-translate-key="exp_sa_company">Medical Care Center (MCC)</p>
+
+                        <p class="text-plack-400" data-translate-key="exp_sa_desc">
+
+                            The only TPA company in Syria
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_sa_tag1">Healthcare</span>
+
+                            <span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs" data-translate-key="exp_sa_tag2">Insurance</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ========================================
+
+         🛠️ SERVICES SECTION - قسم الخدمات
+
+         ======================================== -->
+
+    <section id="services" class="py-20">
+
+        <div class="container mx-auto px-6">
+
+            <!-- العنوان -->
+
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text" data-translate-key="services_title">Services</h2>
+
+            
+
+            <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+
+                
+
+                <!-- الخدمة 1: دراسات الجدوى -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover text-center green-glow">
+
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center">
+
+                        <i class="fas fa-chart-pie text-2xl text-dark-bg"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3" data-translate-key="service_feasibility_title">Feasibility Studies</h3>
+
+                    <p class="text-black-400" data-translate-key="service_feasibility_desc">
+
+                        Comprehensive project feasibility analysis including market, financial, and operational evaluations to ensure investment success.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- الخدمة 2: خطط الأعمال -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover text-center green-glow">
+
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center">
+
+                        <i class="fas fa-file-alt text-2xl text-dark-bg"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3" data-translate-key="service_business_plans_title">Business Plans</h3>
+
+                    <p class="text-black-400" data-translate-key="service_business_plans_desc">
+
+                        Professional business plans for startups and SMEs to attract investors and guide strategic growth.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- الخدمة 3: التخطيط الاستراتيجي -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover text-center green-glow">
+
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center">
+
+                        <i class="fas fa-sitemap text-2xl text-dark-bg"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3" data-translate-key="service_strategic_planning_title">Strategic Planning</h3>
+
+                    <p class="text-black-400" data-translate-key="service_strategic_planning_desc">
+
+                        Clear and effective strategies to define goals, enhance competitiveness, and ensure long-term sustainability.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- الخدمة 4: الاستشارات المالية -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover text-center green-glow">
+
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center">
+
+                        <i class="fas fa-hand-holding-usd text-2xl text-dark-bg"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3" data-translate-key="service_financial_consulting_title">Financial Consulting</h3>
+
+                    <p class="text-black-400" data-translate-key="service_financial_consulting_desc">
+
+                        Expert financial advice and project assessment for Saudi and Gulf companies to improve performance and profitability.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- الخدمة 5: المحاسبة والمراجعة -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover text-center green-glow">
+
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center">
+
+                        <i class="fas fa-calculator text-2xl text-dark-bg"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3" data-translate-key="service_accounting_auditing_title">Accounting & Auditing</h3>
+
+                    <p class="text-black-400" data-translate-key="service_accounting_auditing_desc">
+
+                        Preparation and review of financial statements, bookkeeping, and external auditing with accuracy and compliance.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- الخدمة 6: التقارير المالية -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover text-center green-glow">
+
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center">
+
+                        <i class="fas fa-chart-line text-2xl text-dark-bg"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3" data-translate-key="service_financial_reports_title">Financial Reports & Analysis</h3>
+
+                    <p class="text-black-400" data-translate-key="service_financial_reports_desc">
+
+                        Detailed reports and advanced analysis that support informed decision-making and evaluate business performance.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+<!-- ========================================
+
+         📂 WORK SECTION - قسم الأعمال (Accordion)
+
+         ======================================== -->
+
+    <section id="Work" class="py-20 bg-dark-card/30">
+
+        <div class="container mx-auto px-6 max-w-4xl">
+
+            <!-- العنوان -->
+
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text" data-translate-key="work_title">Work</h2>
+
+            
+
+            <!-- حاوية الأكورديون -->
+
+            <div id="accordion-container" class="space-y-4">
+
+                
+
+                <!-- الفئة 1: دراسات الجدوى الاقتصادية والمالية -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-1')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-briefcase accordion-icon"></i>
+
+                            <span data-translate-key="cat_1_title">1. Economic & Financial Feasibility Studies</span>
+
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_1_count">(10 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-1" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-1" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_1"  style="color: black;" >Financial Study - Al-Bwaha Winter Hotel</span>
+
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_2"  style="color: black;">Financial Study - Block Factory</span>
+
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;" data-translate-key="tag_syria">Syria</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_3"  style="color: black;">Financial Study - Jowik Application</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_4"  style="color: black;">Financial Study - Dawatec Factory</span>
+
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;" data-translate-key="tag_syria_tr">Syria/Turkey</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_5"  style="color: black;">Financial Report - Al-Kharj Game Hall</span>
+
+                            <div class="project-tag-container"><span class="project-tag"   style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_6" style="color: black;">Financial Study for Charitable Associations Projects</span>
+
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_7" style="color: black;">Financial Study - Real Estate Development Company (Riyadh)</span>
+
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_8" style="color: black;">Financial Study - Pearl Hotel (Qatar)</span>
+
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_qatar">Qatar</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_9" style="color: black;">Financial Study - Expansion of Al-Sayegh Transport Company (3 Years)</span>
+
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_1_10" style="color: black;">Financial Study - Hotel Complex Expansion for Carriers</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- الفئة 2: العروض الفنية والمالية -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-2')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-file-invoice-dollar accordion-icon"></i>
+
+                            <span data-translate-key="cat_2_title">2. Technical & Financial Proposals</span>
+
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_2_count">(10 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-2" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-2" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_1" style="color: black;">Technical & Financial Proposal - Mujeel Investment Project</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Syria">Syria</span></div>
+
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_2" style="color: black;">Feasibility Study - Mujeel Investment Project</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_Syria">Syria</span></div>
+
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_3"style="color: black;">Beton</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Syria">Syria</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_4"style="color: black;">Economic Feasibility Study - Peril</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Qatar">Qatar</span></div>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_5" style="color: black;">On-Demand Economic Feasibility Study</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Oman">Oman</span></div>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_6" style="color: black;">Feasibility Study - Self-Henna Engraving Project</span>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_7" style="color: black;">Sales Report - Health Group and its Water Affiliates</span>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_8" style="color: black;">Sales Report - Health and Distribution Company</span>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_9" style="color: black;">Report - Al-Munawwarah Manufacturers Limited Company</span>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_2_10" style="color: black;">Sales Report - Water Factory</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الفئة 4: مشاريع صناعية ومعامل -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-4')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-industry accordion-icon"></i>
+
+                            <span data-translate-key="cat_4_title">4.Projects</span>
+
+                            <span class="text-sm ml-2 mr-2 opacity-70"data-translate-key="cat_4_count">(7 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-4" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-4" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_4_1" style="color: black;">Dental Clinics</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_4_2" style="color: black;">Marketing and Distribution of Eye Moisturizing Products</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_4_3" style="color: black;">Bitcon</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_UAE">UAE</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_4_4" style="color: black;">Land</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Oman">Oman</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_4_5" style="color: black;"> Mayar Medical Company</span>
+
+                        </div>
+
+                          <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_4_6" style="color: black;"> Expansion - Al-Sabbagh Transportation Company</span>
+
+                        </div>
+
+                          <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_4_7" style="color: black;"> Expansion of a Hotel Complex for Carriers</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الفئة 5: مشاريع بيئية وزراعية -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-5')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-leaf accordion-icon"></i>
+
+                            <span data-translate-key="cat_5_title">5. Environmental & Agricultural Projects</span>
+
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_5_count">(6 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-5" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-5" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_5_1" style="color: black;">Project to Extract Hydrocarbons from Waste </span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Kuwait">Kuwait</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_5_2" style="color: black;">Project Request for Agricultural Land </span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_Oman">Oman</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_5_3" style="color: black;">Fish Farm Project</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_5_4" style="color: black;">Filtration of Used Oil Waste</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_5_5" style="color: black;">Eye Drops Project (Moisturizing and Distribution)</span>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_5_6" style="color: black;">Feasibility Study for a Natural Products Store</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- الفئة 6: خدمات عامة ومشاريع خيرية -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-6')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-hands-helping accordion-icon"></i>
+
+                            <span data-translate-key="cat_6_title" >6. Public Services & Charity Projects</span>
+
+                            <span class="text-sm ml-2 mr-2 opacity-70"data-translate-key="cat_6_count">(4 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-6" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-6" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_6_1" style="color: black;">Operational Plan - "Emaar Mosques" Association</span>
+                            
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_6_2" style="color: black;">Feasibility Study - Business Incubator and Accelerator for a Charity Association</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_6_3" style="color: black;">Feasibility Study - Hajj and Umrah Services "Al-Tameet" (Service Name)</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_6_4" style="color: black;">Feasibility Study - Book Fair</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الفئة 7: تطبيقات ومنصات رقمية -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-7')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-mobile-alt accordion-icon"></i>
+
+                            <span data-translate-key="cat_7_title">7. Applications & Digital Platforms</span>
+
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_7_count">(5 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-7" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-7" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_1" style="color: black;">Delivery App Feasibility Study</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_2" style="color: black;">Taxi App Business Plan</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_EGP">Egypt</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_3" style="color: black;">"Tour Guide Booking" App</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_4" style="color: black;">Website and App for Clothing Sales</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_5" style="color: black;">Diamond App</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+                        
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_6" style="color: black;">Financial Study - Jowik App</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_7" style="color: black;"> Feasibility Study for "Binaa" (Building) Platform</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_8" style="color: black;">Feasibility Study for an E-Marketing Company</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_7_9" style="color: black;">Feasibility Study for an E-Marketing Company</span>
+
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الفئة 8: فنادق ومطاعم ومقاهي -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-8')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-utensils accordion-icon"></i>
+
+                            <span data-translate-key="cat_8_title">8. Hotels, Restaurants & Cafes</span>
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_8_count">(8 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-8" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-8" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_1" style="color: black;">Al-wahaa Winter Hotel</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_2" style="color: black;">Restaurant Project</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Oman">Oman</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_3" style="color: black;">Restaurant & Global Agencies Project</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;" data-translate-key="tag_Oman">Oman</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_4" style="color: black;">Mall and International Agencies</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Oman"><Obj>Oman</Obj></span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_5" style="color: black;">Café and Restaurant Management Project</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_6" style="color: black;">Feasibility Study - Al-Buqayq Café</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_7" style="color: black;">Feasibility Study: Restaurant Competitor Analysis</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_Oman">Oman</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_8_8" style="color: black;">Financial Study - Al-Naseem District Hotel</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الفئة 9: Industrial & Factory Projects -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-9')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-truck accordion-icon"></i>
+
+                            <span data-translate-key="cat_9_title">9.Industrial & Factory Projects</span>
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_9_count">(7 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-9" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-9" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_9_1" style="color: black;">Medical Devices Center</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+                            
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_9_2" style="color: black;">Vegetable Store</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_9_3" style="color: black;">Feasibility Study - Laundry Development</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_9_4" style="color: black;">Feasibility Study - Expansion of Qanadil Furniture Factory</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_9_5" style="color: black;">Feasibility Study - One Store</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_9_6" style="color: black;">Expansion of Dawatec Factory</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_9_7" style="color: black;">Block Factory</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- الفئة 10: عقارات وتطوير -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-10')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-city accordion-icon"></i>
+
+                            <span data-translate-key="cat_10_title">10. Real Estate & Development</span>
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_10_count">(5 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-10" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-10" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_10_1" style="color: black;">Real Estate Development Company</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow" style="color: black;"></i>
+
+                            <span data-translate-key="proj_10_2"style="color: black;">Exhibition & Conference Hall</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_10_3" style="color: black;">Feasibility Study - Care We Shop</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_10_4" style="color: black;">  Feasibility Study - Skin Care Products Factory</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_10_5" style="color: black;">Hotel Complex Expansion</span>    
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- الفئة 11: مشاريع متخصصة أخرى -->
+
+                <div class="accordion-item">
+
+                    <div class="accordion-header" onclick="toggleAccordion('content-11')">
+
+                        <div class="flex items-center">
+
+                            <i class="fas fa-cogs accordion-icon"></i>
+
+                            <span data-translate-key="cat_11_title">11. Other Specialized Projects</span>
+                            <span class="text-sm ml-2 mr-2 opacity-70" data-translate-key="cat_11_count">(7 Projects)</span>
+
+                        </div>
+
+                        <i id="arrow-11" class="fas fa-chevron-down text-aurora-green transition-transform duration-300"></i>
+
+                    </div>
+
+                    <div id="content-11" class="accordion-content">
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_11_1" style="color: black;">Feasibility Study - Project for Distribution and Supply of Automotive Oils and Filters</span>
+
+                        </div>
+
+                         <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_11_2" style="color: black;">Sahm Company Project</span>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_11_3" style="color: black;">Feasibility Study for Developing a Smart Car Battery</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;" data-translate-key="tag_UAE">UAE</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_11_4" style="color: black;">Project for Renting Waste Containers and Construction Debris</span>
+                            <div class="project-tag-container"><span class="project-tag" style="color: black;" data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_11_5" style="color: black;">Feasibility Study - Car Repair Shop</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;"data-translate-key="tag_ksa">KSA</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_11_6" style="color: black;">Market Size Measurement - Project for Selling Spare Parts for Used Cars</span>
+                            <div class="project-tag-container"><span class="project-tag"  style="color: black;" data-translate-key="tag_UK">Britain</span></div>
+
+                        </div>
+
+                        <div class="accordion-title">
+
+                            <i class="fas fa-chevron-right arrow"></i>
+
+                            <span data-translate-key="proj_11_7" style="color: black;">Autologous Bone Marrow Technology</span>
+
+                        </div>
+
+            
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ========================================
+
+         💬 TESTIMONIALS SECTION - قسم آراء العملاء
+
+         ======================================== -->
+
+    <section id="testimonials" class="py-20">
+
+        <div class="container mx-auto px-6">
+
+            <!-- العنوان -->
+
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text" data-translate-key="testimonials_title">Client Testimonials</h2>
+
+            
+
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+
+                
+
+                <!-- التعليق 1 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_1_initials">AA</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_1_name">Anwar A</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_1_text">
+
+                        "The service is absolutely excellent! The service provider is a wonderful person — very humble and kind. I sincerely wish her all success in her professional journey and life. Highly recommended to work with her."
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- التعليق 2 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_2_initials">JS</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_2_name">Jana S</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-500  leading-relaxed" data-translate-key="review_2_text">
+
+                        "Very cooperative and fast in execution. Most importantly, she always makes sure that the client is fully satisfied with the work. Honestly, she did a great job!"
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- التعليق 3 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_3_initials">AH</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_3_name">Ali H</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_3_text">
+
+                        "Mashallah, her work is clean and professional, and her manners are exceptional. May Allah bless her — I will definitely collaborate with her again on future projects. Thank you so much!"
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- التعليق 4 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_4_initials">FN</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_4_name">Fahad N</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_4_text">
+
+                        "Ms. Rama is truly creative, and the results exceeded expectations. I thank her and highly recommend working with her."
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- التعليق 5 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_5_initials">OM</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_5_name">Eng. Omar M</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_5_text">
+
+                        "Thank you very much, Ms. Rama, for your effort in completing the feasibility study for my project. You were truly trustworthy, professional, and delivered results that exceeded even the big companies I've dealt with before. May Allah bless you. I strongly recommend anyone who wants a feasibility study to work with Ms. Rama without hesitation."
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+           <!-- التعليق 6 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_6_initials">MH</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_6_name">Mohammed Hassan H</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_6_text">
+
+                        "Ms. Rama is diligent, pays great attention to detail, and is very cooperative."
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- التعليق 7 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_7_initials">NA</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_7_name">Nora A</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_7_text">
+
+                        "Mashallah, amazing work and even better collaboration! Definitely not the last time I'll be working with her, Insha'Allah."
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- التعليق 8 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_8_initials">SG</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_8_name">Suruj Global</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_8_text">
+
+                        "During October 2025, we completed 2 feasibility studies prepared by the respected Ms. Rama. Sincere thanks and appreciation to Ms. Rama — truly a work and achievement to be commended. May Allah bless your days and protect you."
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+                 <!-- التعليق 9 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_9_initials">SA</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_9_name">Salem A</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_9_text">
+
+                        "Ms. Rama is creative, fully understands her work, and is fast in execution/completion."
+
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+                 <!-- التعليق 10 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_10_initials">MA</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_10_name">Mohammed A</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_10_text">
+
+                                "All thanks and appreciation."
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+                 <!-- التعليق 11 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_11_initials">AZ</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_11_name">Ali Z</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_11_text">
+
+                         "May your efforts be blessed."
+                    </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                 <!-- التعليق 12 -->
+
+                <div class="bg-dark-card p-6 rounded-lg card-hover green-glow">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center text-xl font-bold text-dark-bg">
+
+                            <span data-translate-key="review_12_initials">AA</span>
+
+                        </div>
+
+                        <div class="ml-4">
+
+                            <h4 class="font-semibold" data-translate-key="review_12_name">Anwar A</h4>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-black-400  leading-relaxed" data-translate-key="review_12_text">
+
+                            "The work is monumental and incredibly creative, delivered in record time. I highly recommend everyone work with her."      
+                                      </p>
+
+                    <div class="mt-4 text-aurora-green">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ========================================
+
+         📞 CONTACT SECTION - قسم التواصل
+
+         ======================================== -->
+
+   <section id="contact" class="py-20 bg-dark-card/30">
+    <div class="container mx-auto px-6">
+        
+        <!-- العنوان -->
+        <h2 class="text-4xl font-bold text-center mb-12 gradient-text" data-translate-key="contact_title">Get In Touch</h2>
+        
+        <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                
+                <!-- معلومات التواصل -->
+                <div class="space-y-6">
+                    
+                    <!-- زرار مستقل -->
+                    <a href="https://mostaql.com/u/Ramaalbringi" target="_blank" class="flex items-center space-x-4 space-x-reverse hover:transform hover:scale-105 transition-all duration-300 p-4 rounded-lg hover:bg-dark-card/50 group">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center shadow-lg group-hover:shadow-aurora-green/50">
+                            <i class="fas fa-briefcase text-dark-bg text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-400" data-translate-key="contact_mostaql_label">منصة مستقل</p>
+                            <p class="text-aurora-green font-semibold">تواصل معي على مستقل</p>
+                        </div>
+                    </a>
+
+                    <!-- زرار خمسات -->
+                    <a href="https://khamsat.com/user/ramaalbringi" target="_blank" class="flex items-center space-x-4 space-x-reverse hover:transform hover:scale-105 transition-all duration-300 p-4 rounded-lg hover:bg-dark-card/50 group">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center shadow-lg group-hover:shadow-aurora-green/50">
+                            <i class="fas fa-handshake text-dark-bg text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-400" data-translate-key="contact_khamsat_label">منصة خمسات</p>
+                            <p class="text-aurora-green font-semibold">احجز خدمتك من خمسات</p>
+                        </div>
+                    </a>
+
+                    <!-- الموقع -->
+                    <div class="flex items-center space-x-4 space-x-reverse p-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-green flex items-center justify-center shadow-lg">
+                            <i class="fas fa-map-marker-alt text-dark-bg text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-400" data-translate-key="contact_location_label">الموقع</p>
+                            <p data-translate-key="contact_location">دمشق، سوريا</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج الاتصال -->
+                <form class="space-y-4" action="https://formsubmit.co/Ramaalbrin@gmail.com" method="POST">
+                    <!-- الاسم -->
+                    <input type="text" 
+                           name="name"
+                           data-translate-key="contact_name_placeholder" 
+                           placeholder="اسمك" 
+                           class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-lg focus:outline-none focus:border-aurora-green transition-colors"
+                           required>
+                    
+                    <!-- البريد الإلكتروني -->
+                    <input type="email" 
+                           name="email"
+                           data-translate-key="contact_email_placeholder" 
+                           placeholder="بريدك الإلكتروني" 
+                           class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-lg focus:outline-none focus:border-aurora-green transition-colors"
+                           required>
+                    
+                    <!-- الرسالة -->
+                    <textarea name="message"
+                              data-translate-key="contact_message_placeholder" 
+                              placeholder="رسالتك" 
+                              rows="4" 
+                              class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-lg focus:outline-none focus:border-aurora-green transition-colors"
+                              required></textarea>
+                    
+                    <!-- صفحة إعادة التوجيه بعد الإرسال -->
+                    <input type="hidden" name="_next" value="https://nermeennoaman.github.io/portfolio-Rama-/thanks.html">
+
+                    <!-- زر الإرسال -->
+                    <button type="submit" 
+                            class="w-full px-8 py-3 bg-gradient-to-r from-aurora-green to-aurora-green rounded-lg text-dark-bg font-semibold hover:shadow-lg hover:shadow-aurora-green/50 transition transform hover:scale-105" 
+                            data-translate-key="contact_send">
+                        إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <!-- ========================================
+
+         🔻 FOOTER - الفوتر
+
+         ======================================== -->
+
+    <footer class="py-8 border-t border-dark-border">
+
+        <div class="container mx-auto px-6 text-center">
+
+            <!-- روابط التواصل الاجتماعي -->
+
+            <div class="mb-4 flex justify-center gap-6">
+
+                <a href="https://www.linkedin.com/in/rama-albringi/" 
+
+                   target="_blank" 
+
+                   rel="noopener noreferrer" 
+
+                   class="text-2xl hover:text-aurora-green transition">
+
+                    <i class="fab fa-linkedin"></i>
+
+                </a>
+
+                <a href="https://wa.me/963944364249" 
+
+                   target="_blank" 
+
+                   rel="noopener noreferrer" 
+
+                   class="text-2xl hover:text-aurora-green transition">
+
+                    <i class="fab fa-whatsapp"></i>
+
+                </a>
+
+                <a href="mailto:Ramaalbrin@gmail.com" 
+
+                   target="_blank" 
+
+                   rel="noopener noreferrer" 
+
+                   class="text-2xl hover:text-aurora-green transition">
+
+                    <i class="fas fa-envelope"></i>
+
+                </a>
+
+            </div>
+
+            
+
+            <!-- حقوق النشر -->
+
+            <p class="text-gray-400" data-translate-key="footer_text">© 2025 Nermeen Abu_Essa. All rights reserved.</p>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    <!-- ========================================
+
+         🎬 JAVASCRIPT - الأكواد البرمجية
+
+         ======================================== -->
+
+    <script>
+
+        /* ========================================
+
+           📂 ACCORDION FUNCTIONALITY - وظيفة الأكورديون
+
+           ======================================== */
+
+        function toggleAccordion(contentId) {
+
+            const content = document.getElementById(contentId);
+
+            const header = content.previousElementSibling;
+
+            const arrow = document.getElementById(`arrow-${contentId.split('-')[1]}`);
+
+            
+
+            // إغلاق جميع الأكورديونات المفتوحة الأخرى
+
+            document.querySelectorAll('.accordion-content').forEach(c => {
+
+                if (c.id !== contentId && c.classList.contains('active')) {
+
+                    c.classList.remove('active');
+
+                    c.previousElementSibling.classList.remove('active');
+
+                    const otherArrow = document.getElementById(`arrow-${c.id.split('-')[1]}`);
+
+                    if(otherArrow) otherArrow.classList.remove('rotate-180');
+
+                }
+
+            });
+
+            
+
+            // تبديل حالة الأكورديون المحدد
+
+            content.classList.toggle('active');
+
+            header.classList.toggle('active');
+
+            if(arrow) arrow.classList.toggle('rotate-180');
+
+        }
+
+
+
+
+
+        /* ========================================
+
+           📱 MOBILE MENU - القائمة المنسدلة للموبايل
+
+           ======================================== */
+
+        let mobileMenuOpen = false;
+
+
+
+        // فتح/إغلاق القائمة
+
+        function toggleMobileMenu() {
+
+            mobileMenuOpen = !mobileMenuOpen;
+
+            const menu = document.getElementById('mobileMenu');
+
+            const overlay = document.getElementById('mobileOverlay');
+
+            const icon = document.getElementById('menuIcon');
+
+            
+
+            if (mobileMenuOpen) {
+
+                menu.classList.add('active');
+
+                overlay.classList.add('active');
+
+                icon.classList.remove('fa-bars');
+
+                icon.classList.add('fa-times');
+
+                document.body.style.overflow = 'hidden';
+
+            } else {
+
+                menu.classList.remove('active');
+
+                overlay.classList.remove('active');
+
+                icon.classList.add('fa-bars');
+
+                icon.classList.remove('fa-times');
+
+                document.body.style.overflow = '';
+
+            }
+
+        }
+
+
+
+        // إغلاق القائمة عند النقر على رابط
+
+        function closeMobileMenu() {
+
+            if (mobileMenuOpen) {
+
+                toggleMobileMenu();
+
+            }
+
+        }
+
+        
+
+        // إغلاق القائمة عند تكبير الشاشة
+
+        window.addEventListener('resize', () => {
+
+            if (window.innerWidth >= 768 && mobileMenuOpen) {
+
+                toggleMobileMenu();
+
+            }
+
+        });
+
+
+
+
+
+        /* ========================================
+
+           🌍 TRANSLATION SYSTEM - نظام الترجمة
+
+           ======================================== */
+
+        
+
+        // قاموس الترجمات
+
+        const translations = {
+
+            'en': {
+
+                'nav_home': 'Home', 
+
+                'nav_about': 'About', 
+
+                'nav_experience': 'Experience', 
+
+                'nav_services': 'Services', 
+
+                'nav_work': 'Work', 
+
+                'nav_testimonials': 'Testimonials', 
+
+                'nav_contact': 'Contact',
+
+                
+
+                'hero_name': 'Rama Albringi', 
+
+                'hero_title': 'Financial Analyst | Feasibility Studies Expert | Management Consultant', 
+
+                'hero_description': 'Specialized in Accounting, Financial Consulting & Feasibility Studies for Saudi and Gulf Projects.', 
+
+                'hero_view_work': 'View My Work', 
+
+                'hero_download_cv': 'Download CV',
+
+                
+
+                'about_title': 'About Me', 
+
+                'about_text_1': 'Hello, I’m Rama Albringi, a Certified Public Accountant (CPA) and Chief Financial Officer (CFO) with professional education from Syria. I have extensive experience in finance, accounting, and financial auditing, with a proven track record in the nonprofit management sector.I’ve worked with numerous companies both inside and outside digital platforms, and I also provide my services through Khamsat and Mostaql platforms.Since 2020, I have been working as a Financial Consultant at the Gulf Experts Observatory and a Consultant at Business Long Platform.', 
+
+                'about_text_2': 'In addition to my executive and auditing background, I provide professional services in Accounting, Financial Consulting, Feasibility Studies, and Business Project Analysis for clients across Saudi Arabia and the Gulf region through leading freelancing platforms.',
+
+                
+
+                'stat_projects': 'Projects Completed', 
+
+                'stat_satisfaction': 'Client Satisfaction', 
+
+                'stat_years': 'Years Experience',
+
+                
+
+                'exp_title': 'Work Experience',
+
+                'exp_cfosa_title': 'Financial Consultant and CFO in Saudi Arabia', 
+
+                'exp_cfosa_company': 'Al Amoudi for Accounting Consultations', 
+
+                'exp_cfosa_date': 'Jan 2024 - Present', 
+
+                'exp_cfosa_desc': 'Specializing in feasibility studies and tender proposals for the Etimad platform. Providing data-driven insights and strategic planning.', 
+
+                'exp_cfosa_tag1': 'Feasibility Studies', 
+
+                'exp_cfosa_tag2': 'Financial Analysis', 
+
+                'exp_cfosa_tag3': 'Strategic Planning', 
+
+
+                'exp_fe_title': 'Finance Expert', 
+
+                'exp_fe_company': 'Admin Consultant Office - Freelance', 
+
+                'exp_fe_date': 'May 2023 - May 2024',
+
+                'exp_fe_desc': 'Skills: Nonprofits, Budgeting, Organizational Development, Business Strategy, Accounting, Financial Advisory, Corporate Finance, and Financial Analysis.', 
+
+                'exp_fe_tag1': 'Budgeting', 
+
+                'exp_fe_tag2': 'Corporate Finance', 
+
+                'exp_fe_tag3': 'Nonprofits',
+
+
+                'exp_pmo_title': 'Project Management Officer', 
+
+                'exp_pmo_company': 'Saudi Tadawul Group - Freelance', 
+
+                'exp_pmo_date': 'Apr 2022 - May 2024', 
+
+                'exp_pmo_desc': 'Involved in Project Management, PMO setup, and Financial Statements analysis.', 
+
+                'exp_pmo_tag1': 'Project Management', 
+
+                'exp_pmo_tag2': 'PMO', 
+
+                'exp_pmo_tag3': 'Financial Statements',
+
+                
+
+                'exp_fc_title': 'Freelance Consultant', 
+
+                'exp_fc_company': 'Global Accounting Software Support & Feasibility Studies', 
+
+                'exp_fc_date':'Dec 2020 - Apr 2022',
+
+                'exp_fc_desc': 'Financial Management - Technical support for global accounting software - Feasibility studies and financial analysis', 
+
+                'exp_fc_tag1': 'Multinational Companies', 
+
+                'exp_fc_tag2': 'Saudi Arabia', 
+
+                'exp_fc_tag3': 'UAE', 
+
+                
+
+                'exp_fa_title': 'Financial Auditor', 
+
+                'exp_fa_company': 'Syrian Family Planning Association', 
+
+                'exp_fa_date': 'Dec 2019 - Dec 2020',
+
+                'exp_fa_desc': 'Auditing accounts of projects funded by UNDP and UNICEF', 
+
+                'exp_fa_tag1': 'NGO', 
+
+                'exp_fa_tag2': 'Project Funding', 
+
+                
+
+                'exp_fm_title': 'Financial Manager', 
+
+                'exp_fm_company': 'Fouz Al Baba Center for Auditing and Accounting', 
+
+                'exp_fm_date': 'Jan 2016 - Dec 2019',
+
+                'exp_fm_desc': 'Financial management - Accounting services - External auditing services', 
+
+                'exp_fm_tag1': 'Team Leadership', 
+
+                'exp_fm_tag2': 'Financial Strategy', 
+
+                
+
+                'exp_sa_title': 'Senior Accountant', 
+
+                'exp_sa_company': 'Medical Care Center (MCC)', 
+
+                'exp_sa_date': 'Mar 2015 - May 2016',
+
+                'exp_sa_desc': 'The only TPA company in Syria', 
+
+                'exp_sa_tag1': 'Healthcare', 
+
+                'exp_sa_tag2': 'Insurance',
+
+                
+
+                'services_title': 'Services',
+
+                'service_feasibility_title': 'Feasibility Studies', 
+
+                'service_feasibility_desc': 'Comprehensive project feasibility analysis including market, financial, and operational evaluations to ensure investment success.',
+
+                'service_business_plans_title': 'Business Plans', 
+
+                'service_business_plans_desc': 'Professional business plans for startups and SMEs to attract investors and guide strategic growth.',
+
+                'service_strategic_planning_title': 'Strategic Planning', 
+
+                'service_strategic_planning_desc': 'Clear and effective strategies to define goals, enhance competitiveness, and ensure long-term sustainability.',
+
+                'service_financial_consulting_title': 'Financial Consulting', 
+
+                'service_financial_consulting_desc': 'Expert financial advice and project assessment for Saudi and Gulf companies to improve performance and profitability.',
+
+                'service_accounting_auditing_title': 'Accounting & Auditing', 
+
+                'service_accounting_auditing_desc': 'Preparation and review of financial statements, bookkeeping, and external auditing with accuracy and compliance.',
+
+                'service_financial_reports_title': 'Financial Reports & Analysis', 
+
+                'service_financial_reports_desc': 'Detailed reports and advanced analysis that support informed decision-making and evaluate business performance.',
+
+                
+
+                'work_title': 'Work',
+
+                'cat_1_title': '1. Economic & Financial Feasibility Studies', 
+
+                'cat_1_count': '(10 Projects)',
+
+                'proj_1_1': 'Financial Study - Al-Bouaha Winter Hotel',
+
+                'proj_1_2': 'Financial Study - Block Factory',
+
+                'proj_1_3': 'Financial Study - Jowik Application',
+
+                'proj_1_4': 'Financial Study - Dawatec Factory',
+
+                'proj_1_5': 'Financial Report - Al-Kharj Game Hall',
+
+                'proj_1_6': 'Financial Study for Charitable Associations Projects',
+
+                'proj_1_7': 'Financial Study - Real Estate Development Company',
+
+                'proj_1_8': 'Financial Study - Pearl Hotel',
+
+                'proj_1_9': 'Financial Study - Expansion of Al-Sayegh Transport Company',
+
+                'proj_1_10': 'Financial Study - Hotel Complex Expansion for Carriers',
+
+                
+
+                'cat_2_title': '2. Technical & Financial Proposals', 
+
+                'cat_2_count': '(10 Projects)',
+
+                'proj_2_1': 'Technical & Financial Proposal - Mujeel Investment Project',
+
+                'proj_2_2': 'Feasibility Study - Mujeel Investment Project',
+
+                'proj_2_3': 'Beton',
+
+                'proj_2_4':'Economic Feasibility Study - Peril',
+
+                'proj_2_5':'On-Demand Economic Feasibility Study',
+
+                'proj_2_6':'Feasibility Study - Self-Henna Engraving Project',
+
+                'proj_2_7':'Sales Report - Health Group and its Water Affiliates',
+
+                'proj_2_8':'Sales Report - Health and Distribution Company',
+
+                'proj_2_9':'Report - Al-Munawwarah Manufacturers Limited Company',
+
+                'proj_2_10':'Sales Report - Water Factory',
+
+
+
+                'cat_4_title': '3.Projects', 
+
+                'cat_4_count': '(7 Projects)',
+
+                'proj_4_1': 'Dental Clinics',
+
+                'proj_4_2': '  Marketing and Distribution of Eye Moisturizing Products',
+
+                'proj_4_3': ' Bitcon',
+
+                'proj_4_4': 'Land',
+
+                'proj_4_5': 'Mayar Medical Company',
+
+                'proj_4_6': 'Expansion - Al-Sabbagh Transportation Company',
+
+                'proj_4_7': 'Expansion of a Hotel Complex for Carriers',
+
+
+
+                'cat_5_title': '4. Environmental & Agricultural Projects', 
+
+                'cat_5_count': '(6 Projects)',
+
+                'proj_5_1': 'Project to Extract Hydrocarbons from Waste',
+
+                'proj_5_2': 'Project Request for Agricultural Land',
+
+                'proj_5_3': 'Fish Farm Project',
+
+                'proj_5_4':'Filtration of Used Oil Waste',
+
+                'proj_5_5': 'Eye Drops Project (Moisturizing & Distribution)',
+
+                'proj_5_6':'Feasibility Study for a Natural Products Store',
+
+
+
+                'cat_6_title': '5. Public Services & Charity Projects', 
+
+                'cat_6_count': '(4 Projects)',
+
+                'proj_6_1': 'Operational Plan - "Emaar Mosques" Association',
+
+                'proj_6_2': 'Financial Study - Charity Projects',
+
+                'proj_6_3': 'E-Store Service Packages',
+
+                'proj_6_4': 'Feasibility Study - Hajj & Umrah Services',
+
+
+
+                'cat_7_title': '6. Applications & Digital Platforms', 
+
+                'cat_7_count': '(9 Projects)',
+
+                'proj_7_1': 'Feasibility Study for a Delivery App',
+
+                'proj_7_2': 'Taxi App Business Plan',
+
+                'proj_7_3': '"Tour Guide Booking" App',
+
+                'proj_7_4': 'Website and App for Clothing Sales',
+
+                'proj_7_5': 'Diamond App',
+
+                'proj_7_6': ' Financial Study - Jowik App ',
+
+                'proj_7_7': 'Feasibility Study for "Binaa" (Building) Platform',
+                
+                'proj_7_8': 'Feasibility Study for an E-Marketing Company',
+
+                'proj_7_9': 'Email',
+
+
+
+
+
+                'cat_8_title': '7. Hotels, Restaurants & Cafes',
+
+                'cat_8_count': '(8 Projects)',
+
+                'proj_8_1': 'Al-wahaa Winter Hotel',
+
+                'proj_8_2': 'Restaurant Project',
+
+                'proj_8_3': 'Gold Restaurant Investment Project',
+
+                'proj_8_4': 'Mall and International Agencies',
+
+                'proj_8_5': 'Café and Restaurant Management Project',
+
+                'proj_8_6': 'Feasibility Study - Al-Buqayq Café',
+
+                'proj_8_7': 'Feasibility Study: Restaurant Competitor Analysis',
+
+                'proj_8_8': 'Financial Study - Al-Naseem District Hotel',
+
+
+
+                'cat_9_title': '8.Industrial & Factory Projects',
+
+                'cat_9_count': '(7 Projects)',
+
+                'proj_9_1': 'Medical Devices Center',
+
+                'proj_9_2': 'Vegetable Store',
+
+                'proj_9_3': 'Feasibility Study - Laundry Development',
+
+                'proj_9_4': 'Feasibility Study - Expansion of Qanadil Furniture Factory',
+
+                'proj_9_5': 'Feasibility Study - One Store',
+
+                'proj_9_6': 'Expansion of Dawatec Factory',
+
+                'proj_9_7': 'Block Factory',
+
+
+
+
+
+                'cat_10_title': '9. Real Estate & Development',
+
+                'cat_10_count': '(5 Projects)',
+
+                'proj_10_1': 'Real Estate Development Company',
+
+                'proj_10_2': 'Exhibition & Conference Hall',
+
+                'proj_10_3': 'Feasibility Study - Care We Shop',
+
+                'proj_10_4': 'Hotel Complex Expansion',  
+
+                'proj_10_5': ' Feasibility Study - Skin Care Products Factory',
+
+
+
+
+
+                'cat_11_title': '10. Other Specialized Projects',
+
+                'cat_11_count': '(7 Projects)',
+
+                'proj_11_1': 'Feasibility Study - Project for Distribution and Supply of Automotive Oils and Filters',
+
+                'proj_11_2': 'Sahm Company Project',
+
+                'proj_11_3': 'Feasibility Study for Developing a Smart Car Battery',
+
+                'proj_11_4': 'Project for Renting Waste Containers and Construction Debris',
+
+                'proj_11_5': 'Feasibility Study - Car Repair Shop',
+
+                'proj_11_6': 'Market Size Measurement - Project for Selling Spare Parts for Used Cars',
+
+                'proj_11_7': 'Autologous Bone Marrow Technology',
+
+
+
+                'tag_ksa': 'KSA', 
+
+                'tag_Oman': 'Oman',
+
+                'tag_Kuwait':'Kuwait',
+
+                'tag_UAE':'UAE',
+
+                'tag_syria': 'Syria', 
+
+                'tag_syria_tr': 'Syria/Turkey', 
+
+                'tag_Uk':'Britain',
+
+                'tag_qatar': 'Qatar',
+
+
+
+                'testimonials_title': 'Client Testimonials',
+
+                'review_1_initials': 'AA', 
+
+                'review_1_name': 'Anwar A', 
+
+                'review_1_text': '"The service is absolutely excellent! The service provider is a wonderful person — very humble and kind. I sincerely wish her all success in her professional journey and life. Highly recommended to work with her."',
+
+                'review_2_initials': 'JS', 
+
+                'review_2_name': 'Jana S', 
+
+                'review_2_text': '"Very cooperative and fast in execution. Most importantly, she always makes sure that the client is fully satisfied with the work. Honestly, she did a great job!"',
+
+                'review_3_initials': 'AH', 
+
+                'review_3_name': 'Ali H', 
+
+                'review_3_text': '"Mashallah, her work is clean and professional, and her manners are exceptional. May Allah bless her — I will definitely collaborate with her again on future projects. Thank you so much!"',
+
+                'review_4_initials': 'FN', 
+
+                'review_4_name': 'Fahad N', 
+
+                'review_4_text': '"Ms. Rama is truly creative, and the results exceeded expectations. I thank her and highly recommend working with her."',
+
+                'review_5_initials': 'OM', 
+
+                'review_5_name': 'Eng. Omar M', 
+
+                'review_5_text': '"Thank you very much, Ms. Rama, for your effort in completing the feasibility study for my project. You were truly trustworthy, professional, and delivered results that exceeded even the big companies I\'ve dealt with before. May Allah bless you. I strongly recommend anyone who wants a feasibility study to work with Ms. Rama without hesitation."',
+
+                'review_6_initials': 'MH', 
+
+                'review_6_name': 'Mohammed Hassan H', 
+
+                'review_6_text': '"Ms. Rama is diligent, pays great attention to detail, and is very cooperative."',
+
+                'review_7_initials': 'NA', 
+
+                'review_7_name': 'Nora A', 
+
+                'review_7_text': '"Mashallah, amazing work and even better collaboration! Definitely not the last time I\'ll be working with her, Insha\'Allah."',
+
+                'review_8_initials': 'SG', 
+
+                'review_8_name': 'Suruj Global', 
+
+                'review_8_text': '"During October 2025, we completed 2 feasibility studies prepared by the respected Ms. Rama. Sincere thanks and appreciation to Ms. Rama — truly a work and achievement to be commended. May Allah bless your days and protect you."',
+                
+                'review_9_initials': 'SA', 
+
+                'review_9_name': 'Salem A', 
+
+                'review_9_text': ' "Ms. Rama is creative, fully understands her work, and is fast in execution/completion."',
+
+                'review_10_initials': 'MA', 
+
+                'review_10_name': 'Mohammed A', 
+
+                'review_10_text': ' "All thanks and appreciation."',
+
+                'review_11_initials': 'AZ', 
+
+                'review_11_name': 'Ali Z', 
+
+                'review_11_text': ' "May your efforts be blessed."',
+
+                'review_12_initials': 'AA', 
+
+                'review_12_name': 'Anwar A', 
+
+                'review_12_text': '  "The work is monumental and incredibly creative, delivered in record time. I highly recommend everyone work with her." ',
+
+                
+
+                'contact_title': 'Get In Touch', 
+
+                'contact_email_label': 'X', 
+
+                'contact_location_label': 'Location', 
+
+                'contact_location': 'Damascus, Syria', 
+
+                'contact_name_placeholder': 'Your Name', 
+
+                'contact_email_placeholder': 'Your Email', 
+
+                'contact_message_placeholder': 'Your Message', 
+
+                'contact_send': 'Send Message',
+
+                
+
+                'footer_text': '© 2025 Nermeen Abu_Essa. All rights reserved.'
+
+            },
+
+         /* ========================================
+
+           🌍 ARABIC TRANSLATIONS - الترجمات العربية
+
+           ======================================== */
+
+        'ar': {
+
+            // === Navigation Menu - قائمة التنقل ===
+
+            'nav_home': 'الرئيسية',
+
+            'nav_about': 'عني',
+
+            'nav_experience': 'الخبرة',
+
+            'nav_services': 'الخدمات',
+
+            'nav_work': 'أعمالي',
+
+            'nav_testimonials': 'آراء العملاء',
+
+            'nav_contact': 'اتصل بي',
+
+            
+
+            // === Hero Section - القسم الرئيسي ===
+
+            'hero_name': 'راما البرنجي',
+
+            'hero_title': 'محلل مالي | خبير دراسات جدوى | مستشار إداري',
+
+            'hero_description': 'متخصصة في المحاسبة، والاستشارات المالية، وإعداد دراسات الجدوى للمشروعات في السعودية ودول الخليج.',
+
+            'hero_view_work': 'شاهد أعمالي',
+
+            'hero_download_cv': 'تحميل السيرة الذاتية',
+
+            
+
+            // === About Section - قسم نبذة عني ===
+
+            'about_title': 'نبذة عني',
+
+            'about_text_1': 'أهلاً، أنا راما البرنجي، محاسبة قانونية معتمدة ومدير مالي تنفيذي حاصلة على التعليم المهني من سوريا. أمتلك خبرة واسعة في مجالات التمويل والمحاسبة والمراجعة المالية، وسجلًا حافلًا بالعمل في قطاع إدارة المنظمات غير الربحية. أتمتّع بمهارات قوية في إدارة المنظمات غير الربحية، والمسؤولية الاجتماعية للشركات، والتحليل المالي، والتدريب، والعمل الجماعي. حاصلة على درجة مهنية قوية في المحاسبة من ASCA Syria.من بعد 2020 أعمل مستشارة مالية في مرصد خبراء الخليج ومستشارة في منصة بيزنس لونغ.',
+
+            'about_text_2': 'بالإضافة إلى خبرتي التنفيذية والمحاسبية، أقدّم خدمات احترافية في المحاسبة، والاستشارات المالية، وإعداد دراسات الجدوى، وتحليل المشروعات الاستثمارية لعملائي في السعودية ودول الخليج عبر منصّات العمل الحر الرائدة.',
+
+            
+
+            // === Statistics - الإحصائيات ===
+
+            'stat_projects': 'مشروع مُنجز',
+
+            'stat_satisfaction': 'رضا العميل',
+
+            'stat_years': 'سنوات خبرة',
+
+            
+
+            // === Experience Section - قسم الخبرة العملية ===
+
+            'exp_title': 'الخبرة العملية',
+
+            
+
+            // --- Experience 1: CFO Saudi Arabia ---
+
+            'exp_cfosa_title': 'مستشار مالي ومدير مالي تنفيذي في السعودية',
+
+            'exp_cfosa_company': 'Al Amoudi for Accounting Consultations',
+
+            'exp_cfosa_date': 'يناير 2024 - حالي',
+
+            'exp_cfosa_desc': 'متخصصة في إعداد دراسات الجدوى وتقديم عروض المناقصات لمنصة اعتماد. خبرة في أبحاث السوق، والتحليل المالي، والتخطيط الاستراتيجي.',
+
+            'exp_cfosa_tag1': 'دراسات جدوى',
+
+            'exp_cfosa_tag2': 'تحليل مالي',
+
+            'exp_cfosa_tag3': 'تخطيط استراتيجي',
+
+        
+            // --- Experience 2: Finance Expert ---
+
+            'exp_fe_title': 'خبير مالي',
+
+            'exp_fe_company': 'مكتب الإدارة للاستشارات - مستقل',
+
+             'exp_fe_date': 'مايو 2023 - مايو 2024',
+
+            'exp_fe_desc': 'المهارات: منظمات غير ربحية، ميزانية، تطوير تنظيمي، استراتيجية أعمال، محاسبة، استشارات مالية، تمويل الشركات، والتحليل المالي.',
+
+            'exp_fe_tag1': 'إعداد الميزانيات',
+
+            'exp_fe_tag2': 'تمويل الشركات',
+
+            'exp_fe_tag3': 'منظمات غير ربحية',
+
+
+             // --- Experience 3: PMO ---
+
+            'exp_pmo_title': 'مسؤول إدارة المشاريع',
+
+            'exp_pmo_company': 'مجموعة تداول السعودية - مستقل',
+
+            'exp_pmo_date': 'أبريل 2022 - مايو 2024',
+
+            'exp_pmo_desc': 'المشاركة في إدارة المشاريع، إنشاء مكتب إدارة المشاريع (PMO)، وتحليل القوائم المالية.',
+
+            'exp_pmo_tag1': 'إدارة مشاريع',
+
+            'exp_pmo_tag2': 'مكتب إدارة المشاريع (PMO)',
+
+            'exp_pmo_tag3': 'قوائم مالية',
+
+            
+
+
+            
+
+            // --- Experience 4: Freelance Consultant ---
+
+            'exp_fc_title': 'مستشار مستقل',
+
+            'exp_fc_company': 'دعم البرامج المحاسبية العالمية ودراسات الجدوى',
+
+            'exp_fc_date': 'ديسامبر 2020 - ابريل 2022',
+
+            'exp_fc_desc': 'إدارة مالية - دعم فني للبرامج المحاسبية العالمية - دراسات الجدوى والتحليل المالي',
+
+            'exp_fc_tag1': 'شركات متعددة الجنسيات',
+
+            'exp_fc_tag2': 'السعودية',
+
+            'exp_fc_tag3': 'الإمارات',
+
+            
+
+            // --- Experience 5: Financial Auditor ---
+
+            'exp_fa_title': 'مدقق مالي',
+
+            'exp_fa_company': 'جمعية تنظيم الأسرة السورية',
+
+            'exp_fa_date': 'ديسامبر 2019 - ديسامبر 2020',
+
+            'exp_fa_desc': 'تدقيق حسابات المشاريع الممولة من قبل برنامج الأمم المتحدة الإنمائي (UNDP) واليونيسيف (UNICEF)',
+
+            'exp_fa_tag1': 'منظمات غير ربحية',
+
+            'exp_fa_tag2': 'تمويل مشاريع',
+
+            
+
+            // --- Experience 6: Financial Manager ---
+
+            'exp_fm_title': 'مدير مالي',
+
+            'exp_fm_company': 'مركز فوز آل بابا للتدقيق والمحاسبة',
+
+            'exp_fm_date': 'يناير 2016 - ديسامبر 2019',
+
+            'exp_fm_desc': 'إدارة مالية - خدمات محاسبية - خدمات تدقيق خارجي',
+
+            'exp_fm_tag1': 'قيادة فريق',
+
+            'exp_fm_tag2': 'استراتيجية مالية',
+
+            
+
+            // --- Experience 7: Senior Accountant ---
+
+            'exp_sa_title': 'محاسب أول',
+
+            'exp_sa_company': 'مركز الرعاية الطبية (MCC)',
+
+            'exp_sa_date': 'مارس 2015 - مايو 2016',
+
+            'exp_sa_desc': 'الشركة الوحيدة لإدارة مطالبات التأمين (TPA) في سوريا',
+
+            'exp_sa_tag1': 'الرعاية الصحية',
+
+            'exp_sa_tag2': 'التأمين',
+
+            
+
+            // === Services Section - قسم الخدمات ===
+
+            'services_title': 'الخدمات',
+
+            
+
+            // --- Service 1: Feasibility Studies ---
+
+            'service_feasibility_title': 'دراسات الجدوى',
+
+            'service_feasibility_desc': 'تحليل شامل لجدوى المشاريع من الجوانب السوقية والمالية والتشغيلية لضمان نجاح الاستثمار.',
+
+            
+
+            // --- Service 2: Business Plans ---
+
+            'service_business_plans_title': 'إعداد خطط الأعمال',
+
+            'service_business_plans_desc': 'خطط عمل احترافية للمشروعات الناشئة والصغيرة لجذب المستثمرين وتوجيه النمو الاستراتيجي.',
+
+            
+
+            // --- Service 3: Strategic Planning ---
+
+            'service_strategic_planning_title': 'التخطيط الاستراتيجي',
+
+            'service_strategic_planning_desc': 'استراتيجيات واضحة وفعّالة لتحديد الأهداف وتعزيز القدرة التنافسية وضمان الاستدامة طويلة الأمد.',
+
+            
+
+            // --- Service 4: Financial Consulting ---
+
+            'service_financial_consulting_title': 'الاستشارات المالية',
+
+            'service_financial_consulting_desc': 'تقديم استشارات مالية احترافية وتقييم المشاريع للشركات في السعودية ودول الخليج لتحسين الأداء والربحية.',
+
+            
+
+            // --- Service 5: Accounting & Auditing ---
+
+            'service_accounting_auditing_title': 'المحاسبة والمراجعة',
+
+            'service_accounting_auditing_desc': 'إعداد ومراجعة القوائم المالية ومسك الدفاتر والمراجعة الخارجية بدقة وامتثال للمعايير.',
+
+            
+
+            // --- Service 6: Financial Reports ---
+
+            'service_financial_reports_title': 'التقارير والتحليلات المالية',
+
+            'service_financial_reports_desc': 'إعداد تقارير مالية وتحليلات متقدمة تدعم اتخاذ القرار وتقييم الأداء المالي للمؤسسات.',
+
+            
+
+            // === Work/Portfolio Section - قسم الأعمال ===
+
+            'work_title': 'أعمالي',
+
+            
+
+            // --- Category 1: Economic & Financial Feasibility Studies ---
+
+            'cat_1_title': '1. دراسات الجدوى الاقتصادية والمالية',
+
+            'cat_1_count': '(10 مشاريع)',
+
+            'proj_1_1': 'دراسة مالية - فندق الواحة الشتوية',
+
+            'proj_1_2': 'دراسة مالية - مصنع البلوك',
+
+            'proj_1_3': 'دراسة مالية - تطبيق جويك',
+
+            'proj_1_4': 'دراسة مالية - مصنع دوتك',
+
+            'proj_1_5': 'تقرير مالي - صالة ألعاب الخرج',
+
+            'proj_1_6': 'دراسة مالية لمشاريع جمعيات خيرية',
+
+            'proj_1_7': 'دراسة مالية - شركة تطوير عقاري',
+
+            'proj_1_8': 'دراسة مالية - فندق اللؤلؤة',
+
+            'proj_1_9': 'دراسة مالية - توسعة شركة الصايغ للنقل',
+
+            'proj_1_10': 'دراسة مالية - توسعة مجمع فندقي للناقلات',
+
+            
+
+            // --- Category 2: Technical & Financial Proposals ---
+
+            'cat_2_title': '2. العروض الفنية والمالية',
+
+            'cat_2_count': '(10 مشاريع)',
+
+            'proj_2_1': 'عرض فني ومالي - مشروع استثمار مجبل',
+
+            'proj_2_2': 'دراسة جدوي -مشروع استثمار مجبل',
+
+            'proj_2_3': 'بيتون',
+
+            'proj_2_4': 'دراسة جدوي اقتصادية-بيريل',
+
+            'proj_2_5':'دراسة جدوى اقتصادية - حسب الطلب',
+
+            'proj_2_6':' دراسة جدوي -مشروع نقاشة الحناء الذاتيه',
+            
+            'proj_2_7':'تقر ير مبيعات -مجموعة الصحة واخواتها للمياة',
+            
+            'proj_2_8':'تقرير مبيعات -الصحة وشركة التوزيع',
+            
+            'proj_2_9':'تقرير - شركة صناع المنورة المحدودة',
+
+            'proj_2_10':'تقرير مبيعات -معمل للمياة',
+
+        
+            // --- Category 3: Industrial & Factory Projects ---
+
+            'cat_4_title': '3. مشاريع ',
+
+            'cat_4_count': '(7 مشاريع)',
+
+            'proj_4_1': 'عيادات اسنان',
+
+            'proj_4_2': 'تسويق وتوزيع منتجات ترطيب العين',
+
+            'proj_4_3': ' بيتكون',
+
+            'proj_4_4': ' لاند',
+
+            'proj_4_5': 'شركة ميار الطبية',
+
+            'proj_4_6': ' توسعة-شركة الصباغ للنقل',
+
+            'proj_4_7': ' توسعة مجمع فندقي للناقلات',
+
+            
+
+            // --- Category 4: Environmental & Agricultural Projects ---
+
+            'cat_5_title': '4. مشاريع بيئية وزراعية',
+
+            'cat_5_count': '(6 مشاريع)',
+
+            'proj_5_1': 'مشروع استخراج الهيدروكربونات من النفايات',
+
+            'proj_5_2': 'مشروع طلب أرض زراعية',
+
+            'proj_5_3': 'مشروع مزرعة أسماك',
+
+            'proj_5_4': 'ترشيح مخلفات الزيوت المستعملة',
+
+            'proj_5_5':'مشروع قطرات العيون (ترطيب وتوزيع)',
+
+            'proj_5_6':' دراسة جدوي متجر منتجات طبيعية',
+
+            
+
+            // --- Category 5: Public Services & Charity Projects ---
+
+            'cat_6_title': '5. خدمات عامة ومشاريع خيرية',
+
+            'cat_6_count': '(4 مشاريع)',
+
+            'proj_6_1': 'خطة تشغيلية - جمعية "إعمار مساجد"',
+
+            'proj_6_2': 'دراسة جدوي-حاضنة ومسرعة أعمال خاصة بجمعية خيرية',
+
+            'proj_6_3': 'دراسة جدوى - خدمات الحج والعمرة"التميت"',
+
+            'proj_6_4': 'دراسة جدوى- معرض كتاب ',
+
+            
+
+            // --- Category 6: Applications & Digital Platforms ---
+
+            'cat_7_title': '6. تطبيقات ومنصات رقمية',
+
+            'cat_7_count': '(9 مشاريع)',
+
+            'proj_7_1': ' دراسة جدوى تطبيق توصيل طلبات',
+
+            'proj_7_2': 'خطة عمل تطبيق تاكسي',
+
+            'proj_7_3': 'تطبيق "مرشد سياحي للحجز"',
+
+            'proj_7_4': 'موقع وتطبيق لبيع الملابس',
+
+            'proj_7_5': 'تطبيق دايموند',
+
+            'proj_7_6': 'دراسة مالية - تطبيق جويك',
+
+            'proj_7_7': 'دراسة جدوى منصة "بناء"',
+
+            'proj_7_8': 'دراسة جدوى شركة تسويق إلكتروني',
+
+            'proj_7_9': 'ايميل',
+
+
+
+            
+
+            // --- Category 7: Hotels, Restaurants & Cafes ---
+
+            'cat_8_title': '7. فنادق ومطاعم ومقاهي',
+
+            'cat_8_count': '(8 مشاريع)',
+
+            'proj_8_1': 'فندق الواحة الشتوية',
+
+            'proj_8_2': 'مشروع مطعم',
+
+            'proj_8_3': 'مشروع استثمار مطعم ذهب',
+
+            'proj_8_4':'مول ووكالات عالمية',
+
+            'proj_8_5': 'مشروع إدارة مقهى ومطعم',
+
+            'proj_8_6': 'دراسة جدوى - كافيه البقيق',
+
+            'proj_8_7':'دراسة جدوى منافسة مطعم',
+
+            'proj_8_8':'دراسة مالية - فندق حي النسيم',
+
+            
+
+            // --- Category 8: Transport & Logistics ---
+
+            'cat_9_title': '8. مشاريع صناعية ومعامل',
+
+            'cat_9_count': '(7 مشاريع)',
+
+            'proj_9_1': 'مركز أجهزة طبية',
+
+            'proj_9_2': 'متجر خضار',
+
+            'proj_9_3': 'دراسة جدوى - تطوير مغسلة',
+
+            'proj_9_4': 'دراسة جدوى - توسعة مصنع قناديل للأثاث',
+
+            'proj_9_5': 'دراسة جدوى - متجر one store',
+
+            'proj_9_6': 'توسعة مصنع دوتك',
+            
+            'proj_9_7': 'مصنع البلوك',
+
+
+
+            
+
+            // --- Category 9: Real Estate & Development ---
+
+            'cat_10_title': '9. عقارات وتطوير',
+
+            'cat_10_count': '(5 مشاريع)',
+
+            'proj_10_1': 'شركة تطوير عقاري',
+
+            'proj_10_2': 'صالة معارض ومؤتمرات',
+
+            'proj_10_3': 'دراسة جدوي متجر - care w',
+
+            'proj_10_4': 'توسعة مجمع فندقي',
+
+            'proj_10_5': 'دراسة جدوي مصنع - عناية بالبشرة',
+
+            
+
+            // --- Category 10: Other Specialized Projects ---
+
+            'cat_11_title': '10. مشاريع متخصصة أخرى',
+
+            'cat_11_count': '(7 مشاريع)',
+
+            'proj_11_1': 'دراسة جدوى - مشروع لتوزيع وتوريد الزيوت وفلاتر السيارات',
+
+            'proj_11_2': 'مشروع شركة سهم',
+
+            'proj_11_3': 'دراسة جدوى تطوير بطارية سيارة ذكية',
+
+            'proj_11_4': 'مشروع لتأجير حاويات نفايات ومخلفات للبناء',
+
+            'proj_11_5': 'دراسة جدوى - محل تصليح سيارات',
+
+            'proj_11_6': 'قياس حجم السوق - مشروع بيع قطع غيار للسيارات المستعملة',
+        
+         'proj_11_7': 'تقنية النخاع الذاتي',
+
+            
+
+            // --- Project Tags ---
+
+            'tag_ksa': 'السعودية',
+
+            'tag_Oman': 'سلطنة عمان',
+
+            'tag_Kuwait':'الكويت',
+
+            'tag_UAE':'الامارات',
+
+            'tag_syria': 'سوريا',
+
+            'tag_syria_tr': 'سوريا/تركيا',
+
+            'tag_qatar': 'قطر',
+
+            'tag_UK' : 'بريطانيا',
+
+            
+
+            // === Testimonials Section - قسم آراء العملاء ===
+
+            'testimonials_title': 'آراء العملاء',
+
+            
+
+            // --- Review 1 ---
+
+            'review_1_initials': 'أأ',
+
+            'review_1_name': 'أنور أ',
+
+            'review_1_text': '"الخدمة ممتازة جدًا جدًا! صاحبة الخدمة إنسانة رائعة وفي قمة التواضع والأخلاق الطيبة، أسأل الله أن يوفقها في مسيرتها المهنية وفي حياتها، وأنصح بالتعامل معها وبشدة."',
+
+            
+
+            // --- Review 2 ---
+
+            'review_2_initials': 'جس',
+
+            'review_2_name': 'جانا س',
+
+            'review_2_text': '"متعاونة جدًا وسريعة بالتنفيذ والأهم أنها تتأكد إذا الشغل مرضي أو لا، بصراحة ما قصرت."',
+
+            
+
+            // --- Review 3 ---
+
+            'review_3_initials': 'عح',
+
+            'review_3_name': 'علي ح',
+
+            'review_3_text': '"ماشاء الله شغلها نظيف وأخلاق اللهم بارك، وإن شاء الله راح أتعاون معاها في مشاريع ثانية، شكرًا لك."',
+
+            
+
+            // --- Review 4 ---
+
+            'review_4_initials': 'فن',
+
+            'review_4_name': 'فهد ن',
+
+            'review_4_text': '"الأستاذة راما مبدعة ونتائج العمل أفضل من المطلوب، أشكرها وأنصح بالتعامل معها."',
+
+            
+
+            // --- Review 5 ---
+
+            'review_5_initials': 'عم',
+
+            'review_5_name': 'عمر م',
+
+            'review_5_text': '"شكرًا جزيلاً أستاذة راما على جهدك لتنفيذ دراسة جدوى لمشروعي فكنت بكل أمانة مكان الثقة وحسن التعامل وإتمام العمل بمدة زمنية وجودة تفوق قدرة الشركات الكبرى التي تعاملت معها سابقًا. بارك الله فيك وأسعدك الله بالدارين، وأنا أدعو كل من يريد عمل دراسة جدوى التعامل مع الأستاذة راما بدون تردد."',
+
+            
+
+            // --- Review 6 ---
+
+            'review_6_initials': 'مح',
+
+            'review_6_name': 'محمد حسن ح',
+
+            'review_6_text': '"الأستاذة راما مجتهدة وتهتم بكل التفاصيل ومتعاونة جدًا."',
+
+            
+
+            // --- Review 7 ---
+
+            'review_7_initials': 'نا',
+
+            'review_7_name': 'نورا ا',
+
+            'review_7_text': '"ماشاء الله تبارك الله، شغل رائع وتعاون أروع، أكيد مو آخر تعامل بإذن الله."',
+
+            
+
+            // --- Review 8 ---
+
+            'review_8_initials': 'صع',
+
+            'review_8_name': 'صروج العالمية',
+
+            'review_8_text': '"جهد مميز وابداع في التفاصيل شكرا لك هللا يعطيكي العافية"',
+
+            
+            // --- Review 9 ---
+
+            'review_9_initials': 'سا',
+
+            'review_9_name': 'سالم ا',
+
+            'review_9_text': '"الأستاذه راما مبدعه وفاهمه شغلها وسريعه في الإنجاز"',
+
+
+             // --- Review 10 ---
+
+            'review_10_initials': 'ما',
+
+            'review_10_name': 'محمد ا',
+
+            'review_10_text': '" كل الشكر والتقدير"',
+
+             // --- Review 11 ---
+
+            'review_11_initials': 'عز',
+
+            'review_11_name': ' علي ز',
+
+            'review_11_text': '"جهد مبارك"',
+
+             // --- Review 12 ---
+
+            'review_12_initials': 'AA',
+
+            'review_12_name': 'Anwar A',
+
+            'review_12_text': '"العمل جبار وقمه في الابداع وفي وقت قياسي وانصح الجميع بالتعامل معها"',
+
+            
+
+
+            // === Contact Section - قسم التواصل ===
+
+            'contact_title': 'تواصل معي',
+
+            'contact_email_label': 'البريد الإلكتروني',
+
+            'contact_phone_label': 'واتساب',
+
+            'contact_location_label': 'الموقع',
+
+            'contact_location': 'دمشق، سوريا',
+
+            'contact_name_placeholder': 'اسمك',
+
+            'contact_email_placeholder': 'بريدك الإلكتروني',
+
+            'contact_message_placeholder': 'رسالتك',
+
+            'contact_send': 'إرسال الرسالة',
+
+            
+
+            // === Footer - الفوتر ===
+
+            'footer_text': '© 2025 نرمين أبوعيسي. جميع الحقوق محفوظة.'
+
+        }
+
+    };
+
+
+
+
+
+    /* ========================================
+
+       📝 CURRENT LANGUAGE VARIABLE - متغير اللغة الحالية
+
+       ======================================== */
+
+    let currentLang = 'en';
+
+
+
+
+
+    /* ========================================
+
+       🔄 TRANSLATE PAGE FUNCTION - دالة ترجمة الصفحة
+
+       ======================================== */
+
+    function translatePage(lang) {
+
+        const isArabic = lang === 'ar';
+
+        const direction = isArabic ? 'rtl' : 'ltr';
+
+        
+
+        // Translate all elements with data-translate-key attribute
+
+        document.querySelectorAll('[data-translate-key]').forEach(element => {
+
+            const key = element.getAttribute('data-translate-key');
+
+            if (translations[lang] && translations[lang][key]) {
+
+                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+
+                    element.placeholder = translations[lang][key];
+
+                } else {
+
+                    element.textContent = translations[lang][key];
+
+                }
+
+            }
+
+        });
+
+        
+
+        // Set document direction and language
+
+        document.body.dir = direction;
+
+        document.documentElement.lang = lang;
+
+        
+
+        // Add/remove RTL mode class
+
+        if (isArabic) {
+
+            document.body.classList.add('rtl-mode');
+
+        } else {
+
+            document.body.classList.remove('rtl-mode');
+
+        }
+
+
+
+        // Update language toggle button text
+
+        const buttonText = isArabic ? 'English' : 'العربية';
+
+        const langBtn = document.getElementById('lang-toggle-btn');
+
+        const mobileLangBtn = document.getElementById('mobile-lang-toggle-btn');
+
+        if (langBtn) langBtn.textContent = buttonText;
+
+        if (mobileLangBtn) mobileLangBtn.textContent = buttonText;
+
+    }
+
+
+
+
+
+    /* ========================================
+
+       🔘 LANGUAGE TOGGLE HANDLER - معالج تبديل اللغة
+
+       ======================================== */
+
+    function handleLanguageToggle() {
+
+        currentLang = currentLang === 'en' ? 'ar' : 'en';
+
+        translatePage(currentLang);
+
+        localStorage.setItem('portfolioLang', currentLang);
+
+        
+
+        // Close mobile menu if open
+
+        if (mobileMenuOpen) {
+
+            closeMobileMenu();
+
+        }
+
+    }
+
+
+
+
+
+    /* ========================================
+
+       🚀 PAGE INITIALIZATION - تهيئة الصفحة
+
+       ======================================== */
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Load saved language preference
+
+        const savedLang = localStorage.getItem('portfolioLang') || 'en';
+
+        currentLang = savedLang;
+
+        translatePage(currentLang);
+
+
+
+        // Intersection Observer for scroll animations
+
+        const observerOptions = {
+
+            threshold: 0.1,
+
+            rootMargin: '0px 0px -100px 0px'
+
+        };
+
+        
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('animate-slide-up');
+
+                }
+
+            });
+
+        }, observerOptions);
+
+        
+
+        // Observe all sections for animation
+
+        document.querySelectorAll('section').forEach(section => {
+
+            observer.observe(section);
+
+        });
+
+        
+
+        // Smooth scroll for anchor links
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+            anchor.addEventListener('click', function (e) {
+
+                e.preventDefault();
+
+                const target = document.querySelector(this.getAttribute('href'));
+
+                if (target) {
+
+                    target.scrollIntoView({
+
+                        behavior: 'smooth',
+
+                        block: 'start'
+
+                    });
+
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
